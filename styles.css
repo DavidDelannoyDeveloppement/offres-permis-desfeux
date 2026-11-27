@@ -522,6 +522,12 @@ button {
   color: #159b8d;
   border: 1px solid rgba(225, 164, 58, 0.35);
 }
+.btn--pdf {
+  margin-bottom: 0.65rem;
+  background: #e4473a;
+  color: #fff;
+  border: 1px solid rgba(167, 42, 31, 0.25);
+}
 
 .offer-docs {
   display: none;

@@ -1,4 +1,12 @@
-# Proposition DESFEUX — sélecteur guidé d’offres
+# Offres DESFEUX — version 3.1.0
+
+## Fiche PDF personnalisée par offre
+
+- Ajout d’un bouton « Générer la fiche PDF » sur chaque offre du catalogue.
+- La fiche reprend automatiquement le titre, le financement, le type de boîte, les prestations, le total TTC et les modalités de paiement de l’offre affichée.
+- Les informations générales du document DESFEUX sont intégrées : pièces à fournir, modalités de règlement, financements, moyens de paiement, coordonnées des agences, formations et mentions qualité.
+- Mise en page A4 portrait sur une seule page, aux couleurs DESFEUX.
+- Le bouton ouvre directement la fenêtre d’impression du navigateur ; sélectionner « Enregistrer au format PDF » pour créer le fichier.
 
 Cette proposition conserve le catalogue et l’identité visuelle de la version 2.3.1, mais place un parcours de sélection en tête de page.
 
