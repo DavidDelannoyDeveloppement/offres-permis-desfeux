@@ -409,9 +409,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const badges = data.badges.length
       ? data.badges.map((badge) => `<span>${escapePdfHtml(badge)}</span>`).join("")
       : "<span>École de Conduite DESFEUX</span>";
-    const serviceRows = data.services.map((service) => (
+    const serviceSplitIndex = Math.ceil(data.services.length / 2);
+    const renderServiceRows = (services) => services.map((service) => (
       `<tr><td>${escapePdfHtml(service.label)}</td><td>${escapePdfHtml(service.price)}</td></tr>`
     )).join("");
+    const serviceColumns = [
+      data.services.slice(0, serviceSplitIndex),
+      data.services.slice(serviceSplitIndex),
+    ].map((services) => `<table><tbody>${renderServiceRows(services)}</tbody></table>`).join("");
     const paymentRows = data.payments.length
       ? data.payments.map((payment) => (
         `<li><span>${escapePdfHtml(payment.label)}</span><strong>${escapePdfHtml(payment.amount)}</strong></li>`
@@ -429,44 +434,45 @@ document.addEventListener("DOMContentLoaded", () => {
     * { box-sizing: border-box; }
     html, body { width: 210mm; height: 297mm; margin: 0; padding: 0; }
     body { font-family: Arial, Helvetica, sans-serif; color: #252525; background: #fff; }
-    .sheet { width: 210mm; height: 297mm; padding: 8mm; overflow: hidden; display: flex; flex-direction: column; gap: 3mm; }
-    .header { min-height: 27mm; display: grid; grid-template-columns: 24mm 1fr 35mm; align-items: center; gap: 4mm; border-bottom: 1.2mm solid #159b8d; padding-bottom: 3mm; }
-    .logo { width: 22mm; height: 22mm; object-fit: contain; }
-    h1 { margin: 0; color: #505050; font-size: 15pt; line-height: 1.08; text-transform: uppercase; }
-    .formula { margin: 1.5mm 0 0; color: #e4473a; font-size: 12pt; font-weight: 800; }
-    .date { text-align: right; color: #666; font-size: 7.5pt; }
-    .price { display: block; margin-top: 1.5mm; color: #159b8d; font-size: 17pt; font-weight: 800; white-space: nowrap; }
+    .sheet { position: relative; width: 210mm; height: 297mm; padding: 8mm; overflow: hidden; }
+    .header { min-height: 29mm; display: grid; grid-template-columns: 26mm 1fr 37mm; align-items: center; gap: 4mm; border-bottom: 1.2mm solid #159b8d; padding-bottom: 4mm; }
+    .logo { width: 24mm; height: 24mm; object-fit: contain; }
+    h1 { margin: 0; color: #505050; font-size: 16pt; line-height: 1.08; text-transform: uppercase; }
+    .formula { margin: 2mm 0 0; color: #e4473a; font-size: 13pt; font-weight: 800; }
+    .date { text-align: right; color: #666; font-size: 8pt; }
+    .price { display: block; margin-top: 2mm; color: #159b8d; font-size: 18pt; font-weight: 800; white-space: nowrap; }
     .badges { display: flex; flex-wrap: wrap; gap: 1.5mm; }
     .badges span { padding: 1.2mm 2.4mm; border-radius: 10mm; background: #fff4e3; color: #9b6508; font-size: 7pt; font-weight: 800; }
-    .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 57% 43%; gap: 3mm; }
-    .column { min-height: 0; display: flex; flex-direction: column; gap: 2.5mm; }
+    .main { display: flex; flex-direction: column; gap: 4mm; margin-top: 5mm; max-height: 213mm; overflow: hidden; }
     .panel { border: .35mm solid #ded8cf; border-radius: 3mm; overflow: hidden; background: #fff; }
-    .panel h2 { margin: 0; padding: 2mm 2.5mm; background: #159b8d; color: #fff; font-size: 8pt; letter-spacing: .6pt; text-transform: uppercase; }
+    .panel h2 { margin: 0; padding: 2.7mm 3mm; background: #159b8d; color: #fff; font-size: 9pt; letter-spacing: .6pt; text-transform: uppercase; }
     .panel--orange h2 { background: #f0ab3d; color: #32260f; }
     .panel--red h2 { background: #e4473a; }
+    .service-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; padding: 0 1mm; }
     table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    td { padding: 1.35mm 2mm; border-bottom: .2mm solid #ece7df; font-size: 7.1pt; line-height: 1.12; vertical-align: top; }
-    td:last-child { width: 24mm; text-align: right; font-weight: 800; white-space: nowrap; }
+    td { padding: 1.55mm 2mm; border-bottom: .2mm solid #ece7df; font-size: 7.1pt; line-height: 1.24; vertical-align: middle; }
+    td:last-child { width: 18mm; text-align: right; font-weight: 800; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
-    .total { display: flex; justify-content: space-between; gap: 3mm; padding: 2.4mm; background: #e7f7f4; color: #106f65; font-size: 11pt; font-weight: 900; }
-    .checklist { display: grid; gap: 1.15mm; margin: 0; padding: 2.2mm 2.5mm; list-style: none; }
-    .checklist li { position: relative; padding-left: 4.3mm; font-size: 6.8pt; line-height: 1.13; }
+    .total { display: flex; justify-content: space-between; gap: 3mm; padding: 3.2mm; background: #e7f7f4; color: #106f65; font-size: 12pt; font-weight: 900; }
+    .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 2.7mm 5mm; margin: 0; padding: 4mm; list-style: none; }
+    .checklist li { position: relative; padding-left: 4.5mm; font-size: 7.4pt; line-height: 1.3; }
     .checklist li::before { content: ""; position: absolute; left: 0; top: .2mm; width: 2.5mm; height: 2.5mm; border: .3mm solid #159b8d; }
-    .payments { margin: 0; padding: 2mm 2.5mm; list-style: none; display: grid; gap: 1.2mm; }
-    .payments li { display: flex; justify-content: space-between; gap: 2mm; font-size: 6.8pt; line-height: 1.15; }
+    .bottom-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 4mm; align-items: start; }
+    .payments { margin: 0; padding: 4mm; list-style: none; display: grid; gap: 2.5mm; }
+    .payments li { display: flex; justify-content: space-between; gap: 2mm; font-size: 7.4pt; line-height: 1.28; }
     .payments strong { color: #159b8d; white-space: nowrap; }
-    .legal { padding: 2mm 2.5mm; font-size: 6.3pt; line-height: 1.22; }
-    .legal p { margin: 0 0 1.5mm; }
+    .legal { padding: 4mm; font-size: 7pt; line-height: 1.4; }
+    .legal p { margin: 0 0 2.5mm; }
     .legal p:last-child { margin-bottom: 0; }
-    .footer { border-top: .7mm solid #f0ab3d; padding-top: 2.5mm; display: grid; grid-template-columns: 1.25fr 1fr; gap: 4mm; }
-    .footer h2 { margin: 0 0 1.2mm; color: #505050; font-size: 7.4pt; text-transform: uppercase; }
-    .agencies { display: grid; grid-template-columns: 1fr 1fr; gap: .9mm 3mm; font-size: 5.9pt; line-height: 1.18; }
+    .footer { position: absolute; left: 8mm; right: 8mm; bottom: 8mm; border-top: .7mm solid #f0ab3d; padding-top: 3.5mm; display: grid; grid-template-columns: 1.25fr 1fr; gap: 4mm; }
+    .footer h2 { margin: 0 0 1.5mm; color: #505050; font-size: 8pt; text-transform: uppercase; }
+    .agencies { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 3mm; font-size: 6.4pt; line-height: 1.25; }
     .agencies strong { color: #159b8d; }
-    .contact { font-size: 6.2pt; line-height: 1.28; }
+    .contact { font-size: 6.6pt; line-height: 1.35; }
     .contact strong { color: #e4473a; }
-    .quality { margin-top: 1.5mm; padding: 1.5mm; background: #f7f5f1; border-radius: 2mm; font-size: 5.6pt; line-height: 1.2; }
-    .formations { grid-column: 1 / -1; color: #555; font-size: 5.8pt; line-height: 1.2; }
-    .sheet--dense td { padding-top: 1.05mm; padding-bottom: 1.05mm; font-size: 6.6pt; }
+    .quality { margin-top: 2mm; padding: 2mm; background: #f7f5f1; border-radius: 2mm; font-size: 6pt; line-height: 1.25; }
+    .formations { grid-column: 1 / -1; color: #555; font-size: 6.2pt; line-height: 1.25; }
+    .sheet--dense td { padding-top: 1.3mm; padding-bottom: 1.3mm; font-size: 6.8pt; }
     @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
   </style>
 </head>
@@ -483,12 +489,28 @@ document.addEventListener("DOMContentLoaded", () => {
     </header>
 
     <section class="main">
-      <div class="column">
-        <div class="panel">
-          <h2>Prestations comprises</h2>
-          <table><tbody>${serviceRows}</tbody></table>
-          <div class="total"><span>Total TTC</span><span>${escapePdfHtml(data.price)}</span></div>
-        </div>
+      <div class="panel">
+        <h2>Prestations comprises</h2>
+        <div class="service-columns">${serviceColumns}</div>
+        <div class="total"><span>Total TTC</span><span>${escapePdfHtml(data.price)}</span></div>
+      </div>
+
+      <div class="panel panel--red">
+        <h2>Pièces à fournir à l’inscription</h2>
+        <ul class="checklist">
+          <li>Mandat complété et signé.</li>
+          <li>Deux timbres postaux au tarif en vigueur.</li>
+          <li>Code d’une photo numérique récente.</li>
+          <li>Pièce d’identité recto-verso du candidat, avec les bords apparents.</li>
+          <li>Justificatif de domicile récent ou dernier avis d’imposition.</li>
+          <li>Si le candidat est hébergé : attestation d’hébergement, pièce d’identité et justificatif de domicile de l’hébergeant.</li>
+          <li>ASSR de niveau 2 signée, selon l’âge et la catégorie demandée.</li>
+          <li>JDC, convocation ou recensement selon l’âge du candidat.</li>
+          <li>Permis recto-verso si une catégorie a déjà été obtenue.</li>
+        </ul>
+      </div>
+
+      <div class="bottom-grid">
         <div class="panel panel--orange">
           <h2>Informations importantes</h2>
           <div class="legal">
@@ -497,25 +519,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <p><strong>Financements possibles :</strong> permis à 1 € par jour, CPF et bourse au permis selon l’éligibilité. <strong>Moyens de paiement :</strong> espèces, chèque, carte bancaire et solution de financement proposée par l’agence.</p>
           </div>
         </div>
-      </div>
-
-      <div class="column">
-        <div class="panel panel--red">
-          <h2>Pièces à fournir à l’inscription</h2>
-          <ul class="checklist">
-            <li>Mandat complété et signé.</li>
-            <li>Deux timbres postaux au tarif en vigueur.</li>
-            <li>Code d’une photo numérique récente.</li>
-            <li>Pièce d’identité recto-verso du candidat, avec les bords apparents.</li>
-            <li>Justificatif de domicile récent ou dernier avis d’imposition.</li>
-            <li>Si le candidat est hébergé : attestation d’hébergement, pièce d’identité et justificatif de domicile de l’hébergeant.</li>
-            <li>ASSR de niveau 2 signée, selon l’âge et la catégorie demandée.</li>
-            <li>JDC, convocation ou recensement selon l’âge du candidat.</li>
-            <li>Permis recto-verso si une catégorie a déjà été obtenue.</li>
-          </ul>
-        </div>
         <div class="panel">
-          <h2>Modalités de paiement de cette offre</h2>
+          <h2>Modalités de paiement</h2>
           <ol class="payments">${paymentRows}</ol>
         </div>
       </div>

@@ -1,4 +1,24 @@
-# Offres DESFEUX — version 3.1.0
+# Offres DESFEUX — version 3.3.0
+
+## Ajustement 3.3.0
+
+- Nouvelle fiche PDF basée sur la maquette A validée.
+- Les prestations et les pièces justificatives se répartissent automatiquement sur deux colonnes.
+- Les informations importantes et les modalités de paiement sont placées côte à côte.
+- Les blocs conservent leur hauteur naturelle, sans étirement artificiel.
+- Le pied de page reste fixé en bas de la page A4, quelle que soit la hauteur du contenu.
+
+## Ajustement 3.2.1
+
+- Rééquilibrage de la fiche PDF : les deux premiers blocs ne sont plus étirés artificiellement.
+- Aération homogène de tous les éléments grâce à des marges internes, interlignes et espacements réguliers.
+- Une légère zone blanche peut rester en bas de page afin de préserver un rendu naturel et harmonieux.
+
+## Ajustement 3.2.0
+
+- Répartition de la fiche PDF sur toute la hauteur de la page A4.
+- Agrandissement des textes, des titres, des espacements et des blocs d’information.
+- Les prestations, les pièces à fournir et les modalités de paiement occupent désormais l’espace disponible sans modifier leur contenu.
 
 ## Fiche PDF personnalisée par offre
 
